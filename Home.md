@@ -1,220 +1,174 @@
-## **Tutorial Outline: Using Redux with jQuery**
-
-### **Objective**
-
-Create a simple interactive task manager to demonstrate how Redux manages state alongside jQuery for DOM interactions.
+## 🛠️ Step-by-Step Tutorial to Build `Task Manager` App
 
 ---
 
-### **Prerequisites**
-
-* Basic JavaScript knowledge
-* Basic jQuery familiarity
-* Understanding of state management concepts (optional but recommended)
-
----
-
-### **1. Initial Project Setup**
-
-**Folder structure:**
+### ✅ 1. Create Folder Structure
 
 ```
-redux-jquery-tutorial/
+task-manager/
 ├── index.html
-├── scripts/
-│   ├── redux.min.js (from CDN or downloaded)
-│   ├── jquery.min.js (from CDN or downloaded)
-│   └── app.js
 ├── styles/
 │   └── style.css
+├── scripts/
+│   └── app.js
 ```
 
-**index.html Setup:**
+---
+
+### ✅ 2. `index.html`
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Redux & jQuery Tutorial</title>
-    <link rel="stylesheet" href="styles/style.css">
+  <meta charset="UTF-8" />
+  <title>Redux + jQuery Task Manager</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+  <link rel="stylesheet" href="styles/style.css" />
 </head>
 <body>
-    <div id="app">
-        <h1>Task Manager</h1>
-        <input type="text" id="taskInput" placeholder="Add a new task...">
-        <button id="addTaskBtn">Add Task</button>
-        <ul id="taskList"></ul>
-    </div>
+  <div class="w3-container w3-light-grey w3-card w3-padding" style="max-width: 600px; margin: auto; margin-top: 40px;">
+    <h2 class="w3-center">Task Manager</h2>
+    <input id="taskInput" class="w3-input w3-margin-bottom" type="text" placeholder="Add a new task..." />
+    <button id="addTaskBtn" class="w3-button w3-teal w3-block">Add Task</button>
+    <ul id="taskList" class="w3-ul w3-card-2 w3-margin-top"></ul>
+  </div>
 
-    <script src="scripts/jquery.min.js"></script>
-    <script src="scripts/redux.min.js"></script>
-    <script src="scripts/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/redux/4.0.5/redux.min.js"></script>
+  <script src="scripts/app.js"></script>
 </body>
 </html>
 ```
 
 ---
 
-### **2. Introducing Redux Concepts**
+### ✅ 3. `styles/style.css`
 
-Briefly explain:
-
-* **Store:** Holds application state.
-* **Actions:** Payloads of information that send data from your application to your store.
-* **Reducers:** Specify how the state changes in response to actions.
-
----
-
-### **3. Setting up Redux Store (app.js)**
-
-**app.js**
-
-```javascript
-// Initial state
-const initialState = {
-    tasks: []
-};
-
-// Reducer
-function taskReducer(state = initialState, action) {
-    switch (action.type) {
-        case 'ADD_TASK':
-            return { tasks: [...state.tasks, action.payload] };
-        case 'DELETE_TASK':
-            return { tasks: state.tasks.filter((task, i) => i !== action.payload) };
-        default:
-            return state;
-    }
+```css
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
 }
 
-// Create Redux store
-const store = Redux.createStore(taskReducer);
+button.delete-btn {
+  margin-left: 10px;
+}
 ```
 
 ---
 
-### **4. Creating Actions and Dispatching Events**
+### ✅ 4. `scripts/app.js`
 
-Define functions to dispatch actions:
+```js
+// STEP 1: Define initial state
+const initialState = {
+  tasks: [],
+  loading: false,
+  error: null
+};
 
-**app.js**
+// STEP 2: Define reducer
+function taskReducer(state = initialState, action) {
+  switch (action.type) {
+    case 'SET_LOADING':
+      return { ...state, loading: true, error: null };
+    case 'SET_TASKS':
+      return { ...state, tasks: action.payload, loading: false };
+    case 'SET_ERROR':
+      return { ...state, error: action.payload, loading: false };
+    case 'ADD_TASK':
+      return { ...state, tasks: [...state.tasks, action.payload] };
+    case 'DELETE_TASK':
+      return { ...state, tasks: state.tasks.filter((_, i) => i !== action.payload) };
+    default:
+      return state;
+  }
+}
 
-```javascript
+// STEP 3: Create Redux store
+const store = Redux.createStore(taskReducer);
+
+// STEP 4: Async fetch using jQuery
+function fetchTasks() {
+  store.dispatch({ type: 'SET_LOADING' });
+
+  $.ajax({
+    url: 'https://jsonplaceholder.typicode.com/todos?_limit=5',
+    method: 'GET',
+    success: function (data) {
+      const taskTitles = data.map(task => task.title);
+      store.dispatch({ type: 'SET_TASKS', payload: taskTitles });
+    },
+    error: function (_, __, errorThrown) {
+      store.dispatch({ type: 'SET_ERROR', payload: errorThrown });
+    }
+  });
+}
+
+// STEP 5: Dispatch actions
 function addTask(task) {
-    store.dispatch({ type: 'ADD_TASK', payload: task });
+  store.dispatch({ type: 'ADD_TASK', payload: task });
 }
 
 function deleteTask(index) {
-    store.dispatch({ type: 'DELETE_TASK', payload: index });
+  store.dispatch({ type: 'DELETE_TASK', payload: index });
 }
-```
 
----
+// STEP 6: DOM interactions with jQuery
+$(function () {
+  const $taskList = $('#taskList');
+  const $taskInput = $('#taskInput');
 
-### **5. Using jQuery to Interact with Redux**
+  function render() {
+    const { tasks, loading, error } = store.getState();
+    $taskList.empty();
 
-* Add jQuery event listeners.
-* Update the DOM whenever the Redux state changes.
+    if (loading) return $taskList.append('<li>Loading...</li>');
+    if (error) return $taskList.append(`<li class="w3-text-red">Error: ${error}</li>`);
 
-**app.js**
+    tasks.forEach((task, i) => {
+      $taskList.append(`
+        <li>
+          ${task}
+          <button class="delete-btn w3-button w3-red w3-small w3-right" data-index="${i}">X</button>
+        </li>
+      `);
+    });
+  }
 
-```javascript
-$(document).ready(function () {
-    // Render tasks
-    function renderTasks() {
-        const { tasks } = store.getState();
-        $('#taskList').empty();
-        tasks.forEach((task, index) => {
-            $('#taskList').append(`
-                <li>
-                    ${task} <button class="delete-btn" data-index="${index}">Delete</button>
-                </li>
-            `);
-        });
+  // Subscribe Redux store to render UI
+  store.subscribe(render);
+
+  // Add new task
+  $('#addTaskBtn').click(() => {
+    const task = $taskInput.val().trim();
+    if (task) {
+      addTask(task);
+      $taskInput.val('');
     }
+  });
 
-    // Subscribe render function to store changes
-    store.subscribe(renderTasks);
+  // Delete task
+  $taskList.on('click', '.delete-btn', function () {
+    const index = $(this).data('index');
+    deleteTask(index);
+  });
 
-    // Add task event
-    $('#addTaskBtn').on('click', function () {
-        const task = $('#taskInput').val().trim();
-        if (task) {
-            addTask(task);
-            $('#taskInput').val('');
-        }
-    });
-
-    // Delete task event (delegation)
-    $('#taskList').on('click', '.delete-btn', function () {
-        const index = $(this).data('index');
-        deleteTask(index);
-    });
-
-    // Initial render
-    renderTasks();
+  // Fetch initial tasks from API
+  fetchTasks();
+  render(); // First UI render
 });
 ```
 
 ---
 
-### **6. Styling (style.css)**
+## ✅ Result
 
-Provide basic styles to make the tutorial visually clear:
+You’ll have a working, modern, responsive Redux + jQuery task app that:
 
-```css
-body {
-    font-family: Arial, sans-serif;
-    margin: 40px;
-}
-
-#app {
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-input, button {
-    padding: 8px;
-    margin: 5px;
-}
-
-button {
-    cursor: pointer;
-}
-
-li {
-    margin: 10px 0;
-}
-```
-
----
-
-### **7. Best Practices Covered:**
-
-* **Separation of Concerns:** Clear separation between UI (jQuery), state (Redux), and styles (CSS).
-* **State Immutability:** Redux encourages using immutable updates.
-* **Subscription to Store:** DOM updates handled efficiently through subscriptions.
-
----
-
-### **8. Extending the Tutorial**
-
-Suggest extending the tutorial with:
-
-* Persisting state with localStorage.
-* Async actions using middleware like Redux Thunk.
-
----
-
-### **9. Publishing the Tutorial**
-
-* Provide a full downloadable example via GitHub.
-* Clearly explain each step with screenshots or short videos.
-* Include a `README.md` explaining setup and running locally.
-
----
-
-### **Conclusion**
-
-This tutorial clearly demonstrates Redux independently of React or other frameworks, highlighting its universal applicability. This approach ensures learners grasp Redux's fundamental concepts.
+* ✅ Loads 5 tasks from an API on page load
+* ✅ Adds new tasks dynamically
+* ✅ Deletes tasks from the list
+* ✅ Uses Redux (no Thunk) for all state management
+* ✅ Uses jQuery for DOM
