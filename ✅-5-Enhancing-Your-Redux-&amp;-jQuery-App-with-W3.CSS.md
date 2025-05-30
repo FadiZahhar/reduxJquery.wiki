@@ -19,33 +19,35 @@
 <h2>🚩 <strong>Step 2: Update HTML Structure with W3.CSS Classes</strong></h2>
 <p>Update <code inline="">index.html</code> to reflect W3.CSS components:</p>
 <p><strong>Updated <code inline="">index.html</code>:</strong></p>
-<pre><code class="language-html">&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;Redux &amp; jQuery Task Manager&lt;/title&gt;
-    &lt;link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"&gt;
-    &lt;link rel="stylesheet" href="styles/style.css"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class="w3-container w3-card-4 w3-padding-large w3-margin-top w3-light-grey" style="max-width:600px;margin:auto;"&gt;
-        &lt;h2 class="w3-center"&gt;Task Manager&lt;/h2&gt;
+<pre><code class="language-html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redux & jQuery Task Manager</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="w3-container w3-card-4 w3-padding-large w3-margin-top w3-light-grey" style="max-width:600px;margin:auto;">
+        <h2 class="w3-center">Task Manager</h2>
 
-        &lt;div class="w3-section"&gt;
-            &lt;input class="w3-input w3-border" id="taskInput" type="text" placeholder="Enter a new task"&gt;
-            &lt;button class="w3-button w3-teal w3-margin-top w3-block" id="addTaskBtn"&gt;Add Task&lt;/button&gt;
-            &lt;div id="errorContainer" class="w3-text-red w3-margin-top"&gt;&lt;/div&gt;
-        &lt;/div&gt;
+        <div class="w3-section">
+            <input class="w3-input w3-border" id="taskInput" type="text" placeholder="Enter a new task">
+            <button class="w3-button w3-teal w3-margin-top w3-block" id="addTaskBtn">Add Task</button>
+            <div id="errorContainer" class="w3-text-red w3-margin-top"></div>
+        </div>
 
-        &lt;ul id="taskList" class="w3-ul w3-card-2"&gt;&lt;/ul&gt;
-    &lt;/div&gt;
+        <ul id="taskList" class="w3-ul w3-card-2"></ul>
+    </div>
 
-    &lt;script src="scripts/jquery.min.js"&gt;&lt;/script&gt;
-    &lt;script src="scripts/redux.min.js"&gt;&lt;/script&gt;
-    &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/redux-thunk/2.4.2/redux-thunk.min.js"&gt;&lt;/script&gt;
-    &lt;script src="scripts/app.js"&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/redux.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/redux-thunk/2.4.2/redux-thunk.min.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
+
 </code></pre>
 <hr>
 <h2>🚩 <strong>Step 3: Enhance Task Rendering with W3.CSS</strong></h2>
