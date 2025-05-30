@@ -1,3 +1,138 @@
+# 🕐 1-Hour Training: Redux State Management in jQuery Apps
+
+---
+
+## 🎯 Session Outline
+
+1. **Introduction to State Management** *(10 min)*
+2. **What is Redux? Core Principles** *(10 min)*
+3. **Why Use Redux with jQuery?** *(10 min)*
+4. **How to Use Redux in jQuery Apps** *(15 min)*
+5. **Live Demo: Task List Example** *(15 min)*
+6. **Q&A and Best Practices** *(10 min)*
+
+---
+
+## 1. Why State Management Matters
+
+- Apps are more dynamic: Users add/remove data, switch views, collaborate.
+- Without structure, state gets scattered:
+  - JS variables
+  - Data attributes in HTML
+  - DOM nodes
+- This leads to bugs, UI inconsistencies, and hard-to-maintain code.
+
+---
+
+## 2. What is Redux?
+
+- **Redux** is a predictable state container for JavaScript apps.
+- **Key ideas:**
+  - **Single Source of Truth:** State is in a single object.
+  - **State is Read-Only:** Mutate only via actions.
+  - **Pure Functions:** Reducers change state based on actions.
+
+---
+
+## 3. Why Use Redux with jQuery?
+
+| With jQuery Only           | With Redux + jQuery           |
+|----------------------------|-------------------------------|
+| Data lives in many places  | Data is centralized in Redux  |
+| UI can get out of sync     | UI always reflects the state  |
+| Hard to debug              | State/history easy to inspect |
+
+- Redux is **not just for React**—it’s framework-agnostic!
+- Works in plain JS and jQuery projects.
+
+---
+
+## 4. How Does Redux Work? (With jQuery)
+
+**Redux:**
+- Store holds the app state
+- Actions describe state changes
+- Reducers handle state transitions
+
+**jQuery:**
+- Handles rendering and user interaction
+- Dispatches actions to Redux
+- Subscribes to Redux state changes to update UI
+
+---
+
+## 5. Live Demo: Task List Example
+
+### Store & Reducer
+
+```js
+const initialState = { tasks: [] };
+function tasksReducer(state = initialState, action) {
+  switch (action.type) {
+    case 'ADD_TASK': return { ...state, tasks: [...state.tasks, action.payload] };
+    case 'DELETE_TASK': return { ...state, tasks: state.tasks.filter((_, i) => i !== action.payload) };
+    default: return state;
+  }
+}
+const store = Redux.createStore(tasksReducer);
+````
+
+### Rendering & Events
+
+```js
+function render() {
+  const { tasks } = store.getState();
+  $('#list').empty();
+  tasks.forEach((task, i) =>
+    $('#list').append(`<li>${task} <button class="del" data-i="${i}">X</button></li>`)
+  );
+}
+store.subscribe(render);
+render();
+
+$('#addBtn').click(() => {
+  const val = $('#taskIn').val();
+  if (val) store.dispatch({ type: 'ADD_TASK', payload: val });
+});
+$('#list').on('click', '.del', function() {
+  store.dispatch({ type: 'DELETE_TASK', payload: $(this).data('i') });
+});
+```
+
+### HTML
+
+```html
+<input id="taskIn" type="text">
+<button id="addBtn">Add Task</button>
+<ul id="list"></ul>
+```
+
+---
+
+## 6. Best Practices
+
+* **Keep reducers pure** (no side effects!)
+* **Always use actions to change state** (never mutate directly)
+* **Organize code:** split reducers, actions, rendering logic
+* Use [[Redux DevTools](https://redux.js.org/usage/configuring-your-store#using-the-redux-devtools-extension)](https://redux.js.org/usage/configuring-your-store#using-the-redux-devtools-extension) for debugging
+
+---
+
+## 7. Q\&A
+
+* When to use Redux in jQuery?
+  When app state is shared or complex.
+* Is Redux overkill for tiny apps?
+  For small widgets, maybe. For interactive, multi-user, or collaborative apps, Redux is worth it.
+
+---
+
+## 8. Key Takeaway
+
+> **Redux brings order, reliability, and transparency to your app’s state—even with jQuery. It helps you build scalable, maintainable, and bug-resistant apps.**
+
+---
+
 ## 🛠️ Step-by-Step Tutorial to Build `Task Manager` App
 
 ---
