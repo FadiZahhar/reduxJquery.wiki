@@ -2,7 +2,7 @@
 
 ## 📚 Redux & jQuery Tutorial Series
 
-- [✅ 1. Persisting Redux State with localStorage](Persisting-Redux-State-with-localStorage)
+- [✅ 1. Persisting Redux State with localStorage](https://github.com/FadiZahhar/reduxJquery/wiki/%E2%9C%85-1.-Persisting-Redux-State-with-localStorage)
 - [✅ 2. Handling Async Actions with Redux Thunk](Handling-Async-Actions-with-Redux-Thunk)
 - [✅ 3. Integrating REST API using JSONPlaceholder](Integrating-REST-API-using-JSONPlaceholder)
 - [✅ 4. Form Validation and Error Handling with Redux & jQuery](Form-Validation-and-Error-Handling-with-Redux-&-jQuery)
